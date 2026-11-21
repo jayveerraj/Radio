@@ -8,6 +8,7 @@ data class PlayerState(
     val stationName: String? = null,
     val stationSubtitle: String? = null,
     val logoUrl: String? = null,
+    val nowPlaying: String? = null,
     val isPlaying: Boolean = false,
     val isConnecting: Boolean = false,
     val hasError: Boolean = false,

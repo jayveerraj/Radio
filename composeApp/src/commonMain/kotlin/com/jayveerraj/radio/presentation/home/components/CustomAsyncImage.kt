@@ -1,8 +1,11 @@
 package com.jayveerraj.radio.presentation.home.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -13,9 +16,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import coil3.compose.rememberAsyncImagePainter
-import org.jetbrains.compose.resources.painterResource
 import com.jayveerraj.radio.resources.Res
-import com.jayveerraj.radio.resources.broken_image_radio
+import com.jayveerraj.radio.resources.ic_radio
+import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun CustomAsyncImage(
@@ -23,10 +26,15 @@ fun CustomAsyncImage(
     contentDescription: String?,
     modifier: Modifier = Modifier,
     placeholder: @Composable () -> Unit = { PulseAnimation(modifier = Modifier.fillMaxSize()) },
-    errorImage: Painter = painterResource(Res.drawable.broken_image_radio),
+    fallback: @Composable () -> Unit = { RadioIconFallback() },
     contentScale: ContentScale = ContentScale.Fit,
 ) {
-    var imgLoadResult by remember { mutableStateOf<Result<Painter>?>(null) }
+    if (imageUrl.isNullOrBlank()) {
+        Box(modifier = modifier) { fallback() }
+        return
+    }
+
+    var imgLoadResult by remember(imageUrl) { mutableStateOf<Result<Painter>?>(null) }
 
     val painter = rememberAsyncImagePainter(
         model = imageUrl,
@@ -51,12 +59,34 @@ fun CustomAsyncImage(
     ) {
         when (val result = imgLoadResult) {
             null -> placeholder()
-            else -> Image(
-                modifier = Modifier.fillMaxSize(),
-                painter = if (result.isSuccess) painter else errorImage,
-                contentDescription = contentDescription,
-                contentScale = if (result.isSuccess) contentScale else ContentScale.Crop
-            )
+            else -> if (result.isSuccess) {
+                Image(
+                    modifier = Modifier.fillMaxSize(),
+                    painter = painter,
+                    contentDescription = contentDescription,
+                    contentScale = contentScale
+                )
+            } else {
+                fallback()
+            }
         }
+    }
+}
+
+/** Shown for stations without a logo, or when the logo cannot be loaded. */
+@Composable
+fun RadioIconFallback() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.primaryContainer),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            painter = painterResource(Res.drawable.ic_radio),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+            modifier = Modifier.fillMaxSize(0.6f),
+        )
     }
 }

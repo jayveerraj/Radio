@@ -7,17 +7,18 @@ Based on [RadioWave](https://github.com/OneDroid/RadioWave) by OneDroid (GPL-3.0
 
 ## Features
 
-- Short list of Gujarati and Hindi stations, up to 20
+- Short list of Gujarati and Hindi stations, up to 30
 - Big station cards, a big Play/Pause button and big volume buttons
 - Favourites shown at the top
 - Search within the station list
 - Keeps playing in the background, with notification and lock screen controls
+- Shows the song name under the station name when the station sends one
 - Android Auto support: pick stations in the car, or use next/previous to switch station
 - Light, dark or same-as-phone theme
 
 ## Stations
 
-Stations come from the official Prasar Bharati / Akashvani streams:
+FM stations from the official Prasar Bharati / Akashvani streams:
 
 | Station | City | Language |
 |---|---|---|
@@ -33,13 +34,36 @@ Stations come from the official Prasar Bharati / Akashvani streams:
 | AIR FM Gold | National | Hindi |
 | AIR News 24x7 | National | Hindi, English |
 
+Online stations (internet only, mostly hosted on Zeno.fm by their owners; these change more often than Akashvani):
+
+| Station | City | Language |
+|---|---|---|
+| Hits Of Lata Mangeshkar | Online | Hindi |
+| Hits Of Mohammed Rafi | Online | Hindi |
+| Hits Of Kishore Kumar | Online | Hindi |
+| Hits Of Bollywood | Online | Hindi |
+| Bollywood Gaane Purane | Online | Hindi |
+| Goldy Gujarati | Dholera | Gujarati |
+| Goldy Evergreen | Dholera | Hindi, Gujarati |
+| Goldy Garba | Dholera | Gujarati |
+| Goldy Mukesh | Dholera | Hindi |
+| Goldy Classic | Dholera | Hindi, Gujarati |
+| Goldy Aaradhna | Dholera | Gujarati, Hindi |
+| Goldy Sarvaani | Dholera | Gujarati |
+| Goldy Fresh | Dholera | Gujarati |
+| Radio Sabarmati | Ahmedabad | Hindi, Gujarati |
+| Kirtan Aradhna | Online | Gujarati |
+| Sabras Radio | Leicester, UK | Hindi, Gujarati, English |
+
+Private FM brands (Radio Mirchi, Radio City, Red FM, Big FM, My FM, Radio One) are not included: they only stream inside their own apps and have no working public stream.
+
 ### Changing stations
 
 The list is in [`composeApp/src/commonMain/composeResources/files/stations.json`](composeApp/src/commonMain/composeResources/files/stations.json).
 
 - When you edit this file on the `main` branch, installed apps pick up the change the next time they are opened. No reinstall is needed.
 - The same file is also built into the APK, so the app works the first time even if GitHub is unreachable.
-- Only stations whose `language` contains Hindi or Gujarati are shown, and at most 20.
+- Only stations whose `language` contains Hindi or Gujarati are shown, and at most 30. `logoUrl` is optional; a radio icon is shown without it.
 - The CI build fails if any entry in the file is invalid.
 
 Each station looks like this:

@@ -121,6 +121,7 @@ class AndroidRadioPlayer(private val context: Context) : RadioPlayer {
             stationName = metadata?.title?.toString(),
             stationSubtitle = metadata?.artist?.toString(),
             logoUrl = metadata?.artworkUri?.toString(),
+            nowPlaying = metadata?.subtitle?.toString(),
             isPlaying = player.isPlaying,
             isConnecting = player.playWhenReady &&
                 (player.playbackState == Player.STATE_BUFFERING ||

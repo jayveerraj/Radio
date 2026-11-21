@@ -73,6 +73,16 @@ fun PlayerBar(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
+                    val nowPlaying = state.nowPlaying
+                    if (nowPlaying != null && !state.hasError) {
+                        Text(
+                            text = "♪ $nowPlaying",
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.primary,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                     Text(
                         text = stringResource(
                             when {

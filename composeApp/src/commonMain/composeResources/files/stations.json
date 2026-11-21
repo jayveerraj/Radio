@@ -87,6 +87,120 @@
       "language": "Hindi, English",
       "streamUrl": "https://d3r9rhourdc02u.cloudfront.net/assets/radio/airdelhi01/air001_Auto.m3u8",
       "logoUrl": "https://dt89je83l7epy.cloudfront.net/images/air-live.jpg"
+    },
+    {
+      "id": "hits-of-lata-mangeshkar",
+      "name": "Hits Of Lata Mangeshkar",
+      "city": "Online",
+      "language": "Hindi",
+      "streamUrl": "https://stream.zeno.fm/g95zm67prfhvv"
+    },
+    {
+      "id": "hits-of-mohammed-rafi",
+      "name": "Hits Of Mohammed Rafi",
+      "city": "Online",
+      "language": "Hindi",
+      "streamUrl": "https://stream.zeno.fm/0zkr7x8ztm0uv"
+    },
+    {
+      "id": "hits-of-kishore-kumar",
+      "name": "Hits Of Kishore Kumar",
+      "city": "Online",
+      "language": "Hindi",
+      "streamUrl": "https://stream.zeno.fm/pg6rqp8ztm0uv"
+    },
+    {
+      "id": "hits-of-bollywood",
+      "name": "Hits Of Bollywood",
+      "city": "Online",
+      "language": "Hindi",
+      "streamUrl": "https://stream.zeno.fm/8ty8szwpwfeuv"
+    },
+    {
+      "id": "bollywood-gaane-purane",
+      "name": "Bollywood Gaane Purane",
+      "city": "Online",
+      "language": "Hindi",
+      "streamUrl": "https://stream.zeno.fm/6n6ewddtad0uv",
+      "logoUrl": "https://mytuner.global.ssl.fastly.net/media/tvos_radios/ppqbgfej6skx.jpeg"
+    },
+    {
+      "id": "goldy-gujarati",
+      "name": "Goldy Gujarati",
+      "city": "Dholera",
+      "language": "Gujarati",
+      "streamUrl": "https://stream.zeno.fm/28wseh18am8uv"
+    },
+    {
+      "id": "goldy-evergreen",
+      "name": "Goldy Evergreen",
+      "city": "Dholera",
+      "language": "Hindi, Gujarati",
+      "streamUrl": "https://stream.zeno.fm/n2fd0edh9k8uv"
+    },
+    {
+      "id": "goldy-garba",
+      "name": "Goldy Garba",
+      "city": "Dholera",
+      "language": "Gujarati",
+      "streamUrl": "https://stream.zeno.fm/n0zkr7wa6p8uv"
+    },
+    {
+      "id": "goldy-mukesh",
+      "name": "Goldy Mukesh",
+      "city": "Dholera",
+      "language": "Hindi",
+      "streamUrl": "https://stream.zeno.fm/mrcz5sus1p8uv"
+    },
+    {
+      "id": "goldy-classic",
+      "name": "Goldy Classic",
+      "city": "Dholera",
+      "language": "Hindi, Gujarati",
+      "streamUrl": "https://stream.zeno.fm/hx2wtsw2kwkuv"
+    },
+    {
+      "id": "goldy-aaradhna",
+      "name": "Goldy Aaradhna",
+      "city": "Dholera",
+      "language": "Gujarati, Hindi",
+      "streamUrl": "https://stream.zeno.fm/s14278r2cm8uv"
+    },
+    {
+      "id": "goldy-sarvaani",
+      "name": "Goldy Sarvaani",
+      "city": "Dholera",
+      "language": "Gujarati",
+      "streamUrl": "https://stream.zeno.fm/c5bt9h37bm8uv"
+    },
+    {
+      "id": "goldy-fresh",
+      "name": "Goldy Fresh",
+      "city": "Dholera",
+      "language": "Gujarati",
+      "streamUrl": "https://stream.zeno.fm/5qp76a5h3p8uv"
+    },
+    {
+      "id": "radio-sabarmati",
+      "name": "Radio Sabarmati",
+      "city": "Ahmedabad",
+      "language": "Hindi, Gujarati",
+      "streamUrl": "https://icecast.bkwsu.eu/radio-sabarmati-ahmedabad.mp3"
+    },
+    {
+      "id": "kirtan-aradhna",
+      "name": "Kirtan Aradhna",
+      "city": "Online",
+      "language": "Gujarati",
+      "streamUrl": "http://s3.free-shoutcast.com:18064/"
+    },
+    {
+      "id": "sabras-radio",
+      "name": "Sabras Radio",
+      "city": "Leicester, UK",
+      "language": "Hindi, Gujarati, English",
+      "streamUrl": "https://radio.canstream.co.uk:8025/live.mp3",
+      "logoUrl": "https://mmo.aiircdn.com/232/6460ea059133d.png"
     }
   ]
 }

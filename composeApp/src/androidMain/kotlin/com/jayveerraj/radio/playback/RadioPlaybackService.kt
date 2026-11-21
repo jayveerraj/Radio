@@ -9,10 +9,12 @@ import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
+import androidx.media3.common.Metadata
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.extractor.metadata.icy.IcyInfo
 import androidx.media3.session.LibraryResult
 import androidx.media3.session.MediaLibraryService
 import androidx.media3.session.MediaLibraryService.LibraryParams
@@ -27,6 +29,7 @@ import com.jayveerraj.radio.MainActivity
 import com.jayveerraj.radio.R
 import com.jayveerraj.radio.data.stations.StationRepository
 import com.jayveerraj.radio.domain.Station
+import com.jayveerraj.radio.domain.cleanNowPlaying
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -35,7 +38,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
@@ -50,6 +52,7 @@ class RadioPlaybackService : MediaLibraryService() {
     private val stationRepository: StationRepository by inject()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var mediaSession: MediaLibrarySession? = null
+    private var latestStations: List<Station> = emptyList()
     private var retryJob: Job? = null
     private var retryCount = 0
 
@@ -65,8 +68,24 @@ class RadioPlaybackService : MediaLibraryService() {
     private val playerListener = object : Player.Listener {
         override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
             retryCount = 0
-            val stationId = mediaItem?.mediaId ?: return
-            scope.launch { stationRepository.setLastStation(stationId) }
+            val item = mediaItem ?: return
+            // Clear a song left over from an earlier visit to this station.
+            if (item.mediaMetadata.subtitle != null) {
+                mediaSession?.player?.let { showNowPlaying(it, item, null) }
+            }
+            scope.launch { stationRepository.setLastStation(item.mediaId) }
+        }
+
+        override fun onMetadata(metadata: Metadata) {
+            val streamTitle = (0 until metadata.length())
+                .map { metadata.get(it) }
+                .filterIsInstance<IcyInfo>()
+                .lastOrNull()
+                ?.title ?: return
+            val player = mediaSession?.player ?: return
+            val item = player.currentMediaItem ?: return
+            val stationName = item.mediaMetadata.title?.toString() ?: return
+            showNowPlaying(player, item, cleanNowPlaying(streamTitle, stationName))
         }
 
         override fun onPlaybackStateChanged(playbackState: Int) {
@@ -119,10 +138,31 @@ class RadioPlaybackService : MediaLibraryService() {
 
         scope.launch { stationRepository.refresh() }
         scope.launch {
-            stationRepository.orderedStations.distinctUntilChanged().drop(1).collect { stations ->
-                mediaSession?.notifyChildrenChanged(ROOT_ID, stations.size, null)
+            var isFirst = true
+            stationRepository.orderedStations.distinctUntilChanged().collect { stations ->
+                latestStations = stations
+                if (!isFirst) mediaSession?.notifyChildrenChanged(ROOT_ID, stations.size, null)
+                isFirst = false
             }
         }
+    }
+
+    /**
+     * Shows the song (when the station sends one) as the second line in the notification,
+     * lock screen and car, keeping the station name as the title. Only the metadata of the
+     * current item changes, so playback is not interrupted.
+     */
+    private fun showNowPlaying(player: Player, item: MediaItem, song: String?) {
+        val metadata = item.mediaMetadata
+        if (metadata.subtitle?.toString() == song) return
+        val index = player.currentMediaItemIndex
+        if (index >= player.mediaItemCount || player.getMediaItemAt(index).mediaId != item.mediaId) return
+        val stationSubtitle = latestStations.firstOrNull { it.id == item.mediaId }?.subtitle
+        val updated = metadata.buildUpon()
+            .setSubtitle(song)
+            .setArtist(song ?: stationSubtitle ?: metadata.artist)
+            .build()
+        player.replaceMediaItem(index, item.buildUpon().setMediaMetadata(updated).build())
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? =
