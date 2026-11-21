@@ -1,0 +1,92 @@
+{
+  "stations": [
+    {
+      "id": "akashvani-gujarati",
+      "name": "Akashvani Gujarati",
+      "city": "Ahmedabad",
+      "language": "Gujarati, Hindi",
+      "streamUrl": "https://radio.wavespb.com/live/8a1bb2ca9d2a6741/8a1bb2ca9d2a6741.m3u8",
+      "logoUrl": "https://dt89je83l7epy.cloudfront.net/images/air-gujarati.jpg"
+    },
+    {
+      "id": "vividh-bharati-ahmedabad",
+      "name": "Vividh Bharati Ahmedabad",
+      "city": "Ahmedabad",
+      "language": "Gujarati, Hindi",
+      "streamUrl": "https://radio.wavespb.com/live/983903b6acb669f3/983903b6acb669f3.m3u8",
+      "logoUrl": "https://dt89je83l7epy.cloudfront.net/images/RADIO_519561.jpg"
+    },
+    {
+      "id": "akashvani-rajkot",
+      "name": "Akashvani Rajkot",
+      "city": "Rajkot",
+      "language": "Gujarati, Hindi",
+      "streamUrl": "https://radio.wavespb.com/live/a70ba921067c93ce/a70ba921067c93ce.m3u8",
+      "logoUrl": "https://dt89je83l7epy.cloudfront.net/images/airrajkot.jpg"
+    },
+    {
+      "id": "vividh-bharati-rajkot",
+      "name": "Vividh Bharati Rajkot",
+      "city": "Rajkot",
+      "language": "Gujarati, Hindi",
+      "streamUrl": "https://radio.wavespb.com/live/0387680fa6c6da33/0387680fa6c6da33.m3u8",
+      "logoUrl": "https://dt89je83l7epy.cloudfront.net/images/RADIO_355425.jpg"
+    },
+    {
+      "id": "akashvani-vadodara",
+      "name": "Akashvani Vadodara",
+      "city": "Vadodara",
+      "language": "Gujarati, Hindi",
+      "streamUrl": "https://radio.wavespb.com/live/e1c63b2c2b58921f/e1c63b2c2b58921f.m3u8",
+      "logoUrl": "https://dt89je83l7epy.cloudfront.net/images/airvadodara.jpg"
+    },
+    {
+      "id": "akashvani-surat",
+      "name": "Akashvani Surat",
+      "city": "Surat",
+      "language": "Gujarati, Hindi",
+      "streamUrl": "https://radio.wavespb.com/live/fc6ce69c53a3d739/fc6ce69c53a3d739.m3u8",
+      "logoUrl": "https://dt89je83l7epy.cloudfront.net/images/airsurat.jpg"
+    },
+    {
+      "id": "akashvani-bhuj",
+      "name": "Akashvani Bhuj",
+      "city": "Bhuj",
+      "language": "Gujarati, Hindi",
+      "streamUrl": "https://radio.wavespb.com/live/39f1810f00b8172a/39f1810f00b8172a.m3u8",
+      "logoUrl": "https://dt89je83l7epy.cloudfront.net/images/bhuj.jpg"
+    },
+    {
+      "id": "akashvani-godhra",
+      "name": "Akashvani Godhra",
+      "city": "Godhra",
+      "language": "Gujarati, Hindi",
+      "streamUrl": "https://radio.wavespb.com/live/3fa69e2c950b70e8/3fa69e2c950b70e8.m3u8",
+      "logoUrl": "https://dt89je83l7epy.cloudfront.net/images/RADIO_568172.jpg"
+    },
+    {
+      "id": "vividh-bharati-national",
+      "name": "Vividh Bharati (National)",
+      "city": "National",
+      "language": "Hindi",
+      "streamUrl": "https://radio.wavespb.com/live/146ed6ec6dea5a24/146ed6ec6dea5a24.m3u8",
+      "logoUrl": "https://dt89je83l7epy.cloudfront.net/images/vividh-bharati.jpg"
+    },
+    {
+      "id": "air-fm-gold",
+      "name": "AIR FM Gold",
+      "city": "National",
+      "language": "Hindi",
+      "streamUrl": "https://d3r9rhourdc02u.cloudfront.net/assets/radio/airdelhi03/air003_Auto.m3u8",
+      "logoUrl": "https://dt89je83l7epy.cloudfront.net/images/fm-gold.jpg"
+    },
+    {
+      "id": "air-news-24x7",
+      "name": "AIR News 24x7",
+      "city": "National",
+      "language": "Hindi, English",
+      "streamUrl": "https://d3r9rhourdc02u.cloudfront.net/assets/radio/airdelhi01/air001_Auto.m3u8",
+      "logoUrl": "https://dt89je83l7epy.cloudfront.net/images/air-live.jpg"
+    }
+  ]
+}

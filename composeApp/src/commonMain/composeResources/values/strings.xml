@@ -1,0 +1,40 @@
+<resources>
+    <string name="app_name">Radio</string>
+
+    <!--Settings-->
+    <string name="setting">Settings</string>
+    <string name="theme">Theme</string>
+    <string name="dark_mode">Dark</string>
+    <string name="light_mode">Light</string>
+    <string name="system_default">Same as phone</string>
+    <string name="choose_a_theme">Choose a theme</string>
+    <string name="go_back">Go back</string>
+    <string name="cancel">Cancel</string>
+    <string name="apply">Apply</string>
+    <string name="delete">Clear</string>
+    <string name="clear_data">Clear data</string>
+    <string name="clear_data_title">Clear data?</string>
+    <string name="clear_data_warning">This removes your favourite stations and the last played station.</string>
+
+    <!--Stations-->
+    <string name="settings">Settings</string>
+    <string name="search">Search</string>
+    <string name="search_stations">Search stations</string>
+    <string name="close_search">Close search</string>
+    <string name="favourites">Favourites</string>
+    <string name="stations">Stations</string>
+    <string name="all_stations">All stations</string>
+    <string name="no_stations_found">No stations found</string>
+    <string name="add_favourite">Add to favourites</string>
+    <string name="remove_favourite">Remove from favourites</string>
+
+    <!--Player-->
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="volume_up">Volume up</string>
+    <string name="volume_down">Volume down</string>
+    <string name="status_playing">Playing</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_error">Cannot play. Check the internet and press Play to try again.</string>
+</resources>
