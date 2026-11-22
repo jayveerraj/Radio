@@ -15,6 +15,13 @@
     <string name="clear_data">Clear data</string>
     <string name="clear_data_title">Clear data?</string>
     <string name="clear_data_warning">This removes your favourite stations and the last played station.</string>
+    <string name="close">Close</string>
+    <string name="scan_stations">Scan stations</string>
+    <string name="scan_checking">Getting the latest station list and checking which stations are on air…</string>
+    <string name="scan_no_internet">Could not connect. Check the internet and try again.</string>
+    <string name="scan_result">%1$d of %2$d stations are on air.</string>
+    <string name="scan_all_ok">All stations are working.</string>
+    <string name="scan_not_responding">Not responding right now: %1$s</string>
 
     <!--Stations-->
     <string name="settings">Settings</string>

@@ -7,13 +7,14 @@ Based on [RadioWave](https://github.com/OneDroid/RadioWave) by OneDroid (GPL-3.0
 
 ## Features
 
-- Short list of Gujarati and Hindi stations, up to 30
-- Big station cards, a big Play/Pause button and big volume buttons
+- Gujarati and Hindi stations in a grid, up to 50
+- Normal font sizes (follows the phone's font size setting), big Play/Pause and volume buttons
 - Favourites shown at the top
 - Search within the station list
 - Keeps playing in the background, with notification and lock screen controls
 - Shows the song name under the station name when the station sends one
 - Android Auto support: pick stations in the car, or use next/previous to switch station
+- Settings → Scan stations: downloads the latest station list and shows which stations are on air right now
 - Light, dark or same-as-phone theme
 
 ## Stations
@@ -61,9 +62,9 @@ Private FM brands (Radio Mirchi, Radio City, Red FM, Big FM, My FM, Radio One) a
 
 The list is in [`composeApp/src/commonMain/composeResources/files/stations.json`](composeApp/src/commonMain/composeResources/files/stations.json).
 
-- When you edit this file on the `main` branch, installed apps pick up the change the next time they are opened. No reinstall is needed.
+- When you edit this file on the `main` branch, installed apps pick up the change the next time they are opened, or right away with Settings → Scan stations. No reinstall is needed. (GitHub may take up to 5 minutes to serve the new file.)
 - The same file is also built into the APK, so the app works the first time even if GitHub is unreachable.
-- Only stations whose `language` contains Hindi or Gujarati are shown, and at most 30. `logoUrl` is optional; a radio icon is shown without it.
+- Only stations whose `language` contains Hindi or Gujarati are shown, and at most 50. `logoUrl` is optional; a radio icon is shown without it.
 - The CI build fails if any entry in the file is invalid.
 
 Each station looks like this:

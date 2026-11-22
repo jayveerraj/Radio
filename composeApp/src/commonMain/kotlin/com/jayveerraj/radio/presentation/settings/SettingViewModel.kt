@@ -11,7 +11,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.jayveerraj.radio.app.utils.AppPreferences
 import com.jayveerraj.radio.app.utils.Theme
+import com.jayveerraj.radio.data.stations.ScanResult
 import com.jayveerraj.radio.data.stations.StationRepository
+
+sealed interface ScanState {
+    data object Idle : ScanState
+    data object Scanning : ScanState
+    data object NoInternet : ScanState
+    data class Done(val result: ScanResult) : ScanState
+}
 
 class SettingViewModel(
     private val appPreferences: AppPreferences,
@@ -27,10 +35,26 @@ class SettingViewModel(
     var isClearDataDialog by mutableStateOf(false)
         private set
 
+    var scanState by mutableStateOf<ScanState>(ScanState.Idle)
+        private set
+
     init {
         viewModelScope.launch {
             theme = appPreferences.getTheme()
         }
+    }
+
+    fun onScanClick() {
+        if (scanState == ScanState.Scanning) return
+        scanState = ScanState.Scanning
+        viewModelScope.launch {
+            val result = stationRepository.scan()
+            scanState = if (result == null) ScanState.NoInternet else ScanState.Done(result)
+        }
+    }
+
+    fun dismissScanResult() {
+        if (scanState != ScanState.Scanning) scanState = ScanState.Idle
     }
 
     fun themeDialogToggle() {

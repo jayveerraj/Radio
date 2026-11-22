@@ -55,20 +55,20 @@ fun PlayerBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
-                .padding(16.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 CustomAsyncImage(
                     imageUrl = state.logoUrl,
                     contentDescription = null,
-                    modifier = Modifier.size(56.dp).clip(RoundedCornerShape(12.dp)),
+                    modifier = Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)),
                     contentScale = ContentScale.Crop,
                 )
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = state.stationName.orEmpty(),
-                        style = MaterialTheme.typography.titleLarge,
+                        style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -77,7 +77,7 @@ fun PlayerBar(
                     if (nowPlaying != null && !state.hasError) {
                         Text(
                             text = "♪ $nowPlaying",
-                            style = MaterialTheme.typography.bodyLarge,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
@@ -92,7 +92,7 @@ fun PlayerBar(
                                 else -> Res.string.status_paused
                             }
                         ),
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = if (state.hasError) {
                             MaterialTheme.colorScheme.error
                         } else {
@@ -101,7 +101,7 @@ fun PlayerBar(
                     )
                 }
             }
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(8.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly,
@@ -109,11 +109,11 @@ fun PlayerBar(
             ) {
                 VolumeButton(Res.drawable.ic_volume_down, stringResource(Res.string.volume_down), onVolumeDownClick)
                 val showPause = !state.hasError && (state.isPlaying || state.isConnecting)
-                FilledIconButton(onClick = onPlayPauseClick, modifier = Modifier.size(80.dp)) {
+                FilledIconButton(onClick = onPlayPauseClick, modifier = Modifier.size(64.dp)) {
                     Icon(
                         painter = painterResource(if (showPause) Res.drawable.ic_pause else Res.drawable.ic_play),
                         contentDescription = stringResource(if (showPause) Res.string.pause else Res.string.play),
-                        modifier = Modifier.size(48.dp),
+                        modifier = Modifier.size(36.dp),
                     )
                 }
                 VolumeButton(Res.drawable.ic_volume_up, stringResource(Res.string.volume_up), onVolumeUpClick)
@@ -124,11 +124,11 @@ fun PlayerBar(
 
 @Composable
 private fun VolumeButton(icon: DrawableResource, description: String, onClick: () -> Unit) {
-    FilledTonalIconButton(onClick = onClick, modifier = Modifier.size(64.dp)) {
+    FilledTonalIconButton(onClick = onClick, modifier = Modifier.size(52.dp)) {
         Icon(
             painter = painterResource(icon),
             contentDescription = description,
-            modifier = Modifier.size(32.dp),
+            modifier = Modifier.size(26.dp),
         )
     }
 }

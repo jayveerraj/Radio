@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -19,11 +20,13 @@ import androidx.navigation.NavController
 import org.jetbrains.compose.resources.stringResource
 import com.jayveerraj.radio.app.utils.Theme
 import com.jayveerraj.radio.presentation.settings.components.ClearDataDialog
+import com.jayveerraj.radio.presentation.settings.components.ScanDialog
 import com.jayveerraj.radio.presentation.settings.components.SettingItem
 import com.jayveerraj.radio.presentation.settings.components.ThemeSelectionDialog
 import com.jayveerraj.radio.resources.Res
 import com.jayveerraj.radio.resources.clear_data
 import com.jayveerraj.radio.resources.go_back
+import com.jayveerraj.radio.resources.scan_stations
 import com.jayveerraj.radio.resources.setting
 import com.jayveerraj.radio.resources.theme
 
@@ -56,6 +59,13 @@ fun SettingScreen(
                 },
             )
         }
+
+        viewModel.scanState != ScanState.Idle -> {
+            ScanDialog(
+                state = viewModel.scanState,
+                onDismissRequest = viewModel::dismissScanResult,
+            )
+        }
     }
 
     Scaffold(
@@ -81,6 +91,13 @@ fun SettingScreen(
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(paddingValues)
         ) {
+            item {
+                SettingItem(
+                    onClick = viewModel::onScanClick,
+                    painter = Icons.Filled.Refresh,
+                    itemName = stringResource(Res.string.scan_stations)
+                )
+            }
             item {
                 SettingItem(
                     onClick = {

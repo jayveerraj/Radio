@@ -4,7 +4,7 @@ import com.jayveerraj.radio.domain.Station
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-const val MAX_STATIONS = 30
+const val MAX_STATIONS = 50
 
 private val allowedLanguages = listOf("gujarati", "hindi")
 

@@ -8,16 +8,25 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.jayveerraj.radio.domain.Station
 import com.jayveerraj.radio.resources.Res
 import io.ktor.client.HttpClient
+import io.ktor.client.plugins.timeout
 import io.ktor.client.request.get
+import io.ktor.client.request.header
+import io.ktor.client.request.prepareGet
 import io.ktor.client.statement.bodyAsText
+import io.ktor.http.HttpHeaders
 import io.ktor.http.isSuccess
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 
 /**
@@ -26,6 +35,15 @@ import org.jetbrains.compose.resources.ExperimentalResourceApi
  */
 const val REMOTE_STATIONS_URL =
     "https://raw.githubusercontent.com/jayveerraj/Radio/main/composeApp/src/commonMain/composeResources/files/stations.json"
+
+private const val SCAN_PARALLELISM = 6
+private const val SCAN_TIMEOUT_MS = 10_000L
+private const val SCAN_USER_AGENT = "Radio/1.0 (Linux; Android)"
+
+data class ScanResult(
+    val total: Int,
+    val offline: List<String>,
+)
 
 class StationRepository(
     private val httpClient: HttpClient,
@@ -56,23 +74,58 @@ class StationRepository(
     /** Fetches the latest station list from GitHub at most once per app session. */
     suspend fun refresh() {
         refreshMutex.withLock {
-            if (refreshedThisSession) return
-            try {
-                val response = httpClient.get(REMOTE_STATIONS_URL)
-                if (response.status.isSuccess()) {
-                    val text = response.bodyAsText()
-                    if (parseStations(text) != null) {
-                        dataStore.edit { it[cachedStationsKey] = text }
-                        refreshedThisSession = true
-                    }
-                }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                // Offline or GitHub unreachable: keep using the cached or bundled list.
-            }
+            if (!refreshedThisSession) refreshedThisSession = downloadStationList()
         }
     }
+
+    /**
+     * Downloads the latest station list and checks which stations are on air right now.
+     * Returns null when neither GitHub nor any station could be reached (no internet).
+     */
+    suspend fun scan(): ScanResult? {
+        val listUpdated = refreshMutex.withLock {
+            downloadStationList().also { if (it) refreshedThisSession = true }
+        }
+        val stations = stations.first()
+        val semaphore = Semaphore(SCAN_PARALLELISM)
+        val offline = coroutineScope {
+            stations.map { station ->
+                async { semaphore.withPermit { station.takeUnless { isOnAir(it.streamUrl) } } }
+            }.awaitAll().filterNotNull()
+        }
+        if (!listUpdated && stations.isNotEmpty() && offline.size == stations.size) return null
+        return ScanResult(total = stations.size, offline = offline.map { it.name })
+    }
+
+    private suspend fun downloadStationList(): Boolean =
+        try {
+            val response = httpClient.get(REMOTE_STATIONS_URL)
+            val text = if (response.status.isSuccess()) response.bodyAsText() else null
+            if (text != null && parseStations(text) != null) {
+                dataStore.edit { it[cachedStationsKey] = text }
+                true
+            } else {
+                false
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // Offline or GitHub unreachable: keep using the cached or bundled list.
+            false
+        }
+
+    private suspend fun isOnAir(streamUrl: String): Boolean =
+        try {
+            // Only the response headers are read; the audio itself is not downloaded.
+            httpClient.prepareGet(streamUrl) {
+                header(HttpHeaders.UserAgent, SCAN_USER_AGENT)
+                timeout { requestTimeoutMillis = SCAN_TIMEOUT_MS }
+            }.execute { it.status.isSuccess() }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            false
+        }
 
     suspend fun findStation(id: String): Station? = stations.first().firstOrNull { it.id == id }
 
