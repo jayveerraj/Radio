@@ -22,6 +22,8 @@
     <string name="scan_result">%1$d of %2$d stations are on air.</string>
     <string name="scan_all_ok">All stations are working.</string>
     <string name="scan_not_responding">Not responding right now: %1$s</string>
+    <string name="auto_update">Update station list automatically</string>
+    <string name="auto_update_summary">Checks GitHub for a newer station list at most once a day. When off, the list built into the app is used.</string>
 
     <!--Stations-->
     <string name="settings">Settings</string>

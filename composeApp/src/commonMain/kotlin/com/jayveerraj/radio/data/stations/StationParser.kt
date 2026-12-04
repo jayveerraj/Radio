@@ -8,6 +8,9 @@ const val MAX_STATIONS = 50
 
 private val allowedLanguages = listOf("gujarati", "hindi")
 
+// A file name in files/logos/ inside the app; logos are never downloaded.
+private val logoFileName = Regex("[a-z0-9][a-z0-9._-]*\\.webp")
+
 @Serializable
 private data class StationListDto(
     val stations: List<StationDto> = emptyList(),
@@ -20,13 +23,13 @@ private data class StationDto(
     val city: String = "",
     val language: String = "",
     val streamUrl: String = "",
-    val logoUrl: String? = null,
+    val logo: String? = null,
 )
 
 private val stationJson = Json { ignoreUnknownKeys = true }
 
 /**
- * Parses a stations.json document. Only Hindi/Gujarati stations with a valid
+ * Parses a stations.json document. Only Hindi/Gujarati stations with an https
  * stream are kept, capped at [MAX_STATIONS]. Returns null when the document is
  * unusable so callers can fall back to another source.
  */
@@ -36,7 +39,7 @@ fun parseStations(text: String): List<Station>? {
     val stations = dto.stations
         .asSequence()
         .filter { it.id.isNotBlank() && it.name.isNotBlank() }
-        .filter { it.streamUrl.startsWith("https://") || it.streamUrl.startsWith("http://") }
+        .filter { it.streamUrl.trim().startsWith("https://") }
         .filter { station ->
             val language = station.language.lowercase()
             allowedLanguages.any { it in language }
@@ -50,7 +53,7 @@ fun parseStations(text: String): List<Station>? {
                 city = it.city.trim(),
                 language = it.language.trim(),
                 streamUrl = it.streamUrl.trim(),
-                logoUrl = it.logoUrl?.trim()?.takeIf { url -> url.isNotEmpty() },
+                logo = it.logo?.trim()?.takeIf { name -> logoFileName.matches(name) },
             )
         }
         .toList()

@@ -68,7 +68,7 @@ class AndroidRadioPlayer(private val context: Context) : RadioPlayer {
             stationId = station.id,
             stationName = station.name,
             stationSubtitle = station.subtitle,
-            logoUrl = station.logoUrl,
+            logo = station.logo,
             isConnecting = true,
         )
         withController { controller ->
@@ -120,7 +120,7 @@ class AndroidRadioPlayer(private val context: Context) : RadioPlayer {
             stationId = item?.mediaId,
             stationName = metadata?.title?.toString(),
             stationSubtitle = metadata?.artist?.toString(),
-            logoUrl = metadata?.artworkUri?.toString(),
+            logo = metadata?.extras?.getString(LOGO_EXTRA),
             nowPlaying = metadata?.subtitle?.toString(),
             isPlaying = player.isPlaying,
             isConnecting = player.playWhenReady &&

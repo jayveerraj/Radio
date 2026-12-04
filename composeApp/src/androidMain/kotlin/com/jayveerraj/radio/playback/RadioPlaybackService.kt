@@ -13,7 +13,10 @@ import androidx.media3.common.Metadata
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.DefaultDataSource
+import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.extractor.metadata.icy.IcyInfo
 import androidx.media3.session.LibraryResult
 import androidx.media3.session.MediaLibraryService
@@ -27,6 +30,7 @@ import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.SettableFuture
 import com.jayveerraj.radio.MainActivity
 import com.jayveerraj.radio.R
+import com.jayveerraj.radio.app.utils.USER_AGENT
 import com.jayveerraj.radio.data.stations.StationRepository
 import com.jayveerraj.radio.domain.Station
 import com.jayveerraj.radio.domain.cleanNowPlaying
@@ -112,7 +116,12 @@ class RadioPlaybackService : MediaLibraryService() {
 
     override fun onCreate() {
         super.onCreate()
+        val httpDataSource = DefaultHttpDataSource.Factory()
+            // Android's default user agent tells every station server the phone model and build.
+            .setUserAgent(USER_AGENT)
+            .setAllowCrossProtocolRedirects(false)
         val player = ExoPlayer.Builder(this)
+            .setMediaSourceFactory(DefaultMediaSourceFactory(DefaultDataSource.Factory(this, httpDataSource)))
             .setAudioAttributes(
                 AudioAttributes.Builder()
                     .setUsage(C.USAGE_MEDIA)
@@ -234,6 +243,16 @@ class RadioPlaybackService : MediaLibraryService() {
             .build()
 
     private inner class LibraryCallback : MediaLibrarySession.Callback {
+
+        override fun onConnect(
+            session: MediaSession,
+            controller: MediaSession.ControllerInfo,
+        ): MediaSession.ConnectionResult =
+            if (controller.isAllowed(this@RadioPlaybackService)) {
+                super.onConnect(session, controller)
+            } else {
+                MediaSession.ConnectionResult.reject()
+            }
 
         override fun onGetLibraryRoot(
             session: MediaLibrarySession,

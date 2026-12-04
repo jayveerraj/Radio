@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
@@ -15,15 +16,20 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import org.jetbrains.compose.resources.stringResource
 import com.jayveerraj.radio.app.utils.Theme
 import com.jayveerraj.radio.presentation.settings.components.ClearDataDialog
 import com.jayveerraj.radio.presentation.settings.components.ScanDialog
 import com.jayveerraj.radio.presentation.settings.components.SettingItem
+import com.jayveerraj.radio.presentation.settings.components.SettingSwitchItem
 import com.jayveerraj.radio.presentation.settings.components.ThemeSelectionDialog
 import com.jayveerraj.radio.resources.Res
+import com.jayveerraj.radio.resources.auto_update
+import com.jayveerraj.radio.resources.auto_update_summary
 import com.jayveerraj.radio.resources.clear_data
 import com.jayveerraj.radio.resources.go_back
 import com.jayveerraj.radio.resources.scan_stations
@@ -88,13 +94,23 @@ fun SettingScreen(
             )
         }
     ) { paddingValues ->
+        val autoUpdate by viewModel.autoUpdate.collectAsStateWithLifecycle()
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(paddingValues)
         ) {
             item {
+                SettingSwitchItem(
+                    checked = autoUpdate,
+                    onCheckedChange = viewModel::onAutoUpdateChange,
+                    painter = Icons.Filled.Refresh,
+                    itemName = stringResource(Res.string.auto_update),
+                    summary = stringResource(Res.string.auto_update_summary),
+                )
+            }
+            item {
                 SettingItem(
                     onClick = viewModel::onScanClick,
-                    painter = Icons.Filled.Refresh,
+                    painter = Icons.Filled.CheckCircle,
                     itemName = stringResource(Res.string.scan_stations)
                 )
             }

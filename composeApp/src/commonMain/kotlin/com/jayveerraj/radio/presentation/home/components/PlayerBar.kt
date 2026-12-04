@@ -21,7 +21,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -58,11 +57,9 @@ fun PlayerBar(
                 .padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                CustomAsyncImage(
-                    imageUrl = state.logoUrl,
-                    contentDescription = null,
+                StationLogo(
+                    logo = state.logo,
                     modifier = Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)),
-                    contentScale = ContentScale.Crop,
                 )
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {

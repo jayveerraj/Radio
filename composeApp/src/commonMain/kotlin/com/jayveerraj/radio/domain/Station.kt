@@ -6,7 +6,8 @@ data class Station(
     val city: String,
     val language: String,
     val streamUrl: String,
-    val logoUrl: String?,
+    /** File name of a logo built into the app (files/logos/), or null. */
+    val logo: String?,
 ) {
     val subtitle: String get() = "$city · $language"
 }

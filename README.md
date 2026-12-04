@@ -15,7 +15,24 @@ Based on [RadioWave](https://github.com/OneDroid/RadioWave) by OneDroid (GPL-3.0
 - Shows the song name under the station name when the station sends one
 - Android Auto support: pick stations in the car, or use next/previous to switch station
 - Settings → Scan stations: downloads the latest station list and shows which stations are on air right now
+- Settings → Update station list automatically (on by default; checks at most once a day)
 - Light, dark or same-as-phone theme
+
+## Privacy
+
+No ads, no analytics, no tracking and no logging. The app only connects to:
+
+- the station you play (and every station, only when you tap Scan stations);
+- GitHub (`raw.githubusercontent.com`), at most once a day, to get the latest station list. Turn off **Update station list automatically** to stop this.
+
+Other details:
+
+- Logos are built into the app; no image is ever downloaded.
+- Only encrypted (https) connections are allowed.
+- Servers see a generic `Radio/1.0` user agent instead of your phone model.
+- Android backup and device-to-device transfer are turned off.
+- Other apps can't see or control what's playing. Only the system, Android Auto and apps you've given notification access (for example a smartwatch app) can.
+- Permissions: internet, network state, wake lock (keeps the stream going with the screen off), and the media playback foreground service.
 
 ## Stations
 
@@ -62,10 +79,11 @@ Private FM brands (Radio Mirchi, Radio City, Red FM, Big FM, My FM, Radio One) a
 
 The list is in [`composeApp/src/commonMain/composeResources/files/stations.json`](composeApp/src/commonMain/composeResources/files/stations.json).
 
-- When you edit this file on the `main` branch, installed apps pick up the change the next time they are opened, or right away with Settings → Scan stations. No reinstall is needed. (GitHub may take up to 5 minutes to serve the new file.)
+- When you edit this file on the `main` branch, installed apps pick up the change within a day, or right away with Settings → Scan stations. No reinstall is needed. (GitHub may take up to 5 minutes to serve the new file.)
 - The same file is also built into the APK, so the app works the first time even if GitHub is unreachable.
-- Only stations whose `language` contains Hindi or Gujarati are shown, and at most 50. `logoUrl` is optional; a radio icon is shown without it.
-- The CI build fails if any entry in the file is invalid.
+- Only stations whose `language` contains Hindi or Gujarati and whose `streamUrl` starts with `https://` are shown, at most 50.
+- `logo` is optional: the file name of a `.webp` image in [`files/logos/`](composeApp/src/commonMain/composeResources/files/logos). Logos are built into the app, so a logo for a new station only appears after the next app build; until then a radio icon is shown.
+- The CI build fails if any entry in the file is invalid or its logo file is missing.
 
 Each station looks like this:
 
@@ -76,7 +94,7 @@ Each station looks like this:
   "city": "Rajkot",
   "language": "Gujarati, Hindi",
   "streamUrl": "https://radio.wavespb.com/live/a70ba921067c93ce/a70ba921067c93ce.m3u8",
-  "logoUrl": "https://dt89je83l7epy.cloudfront.net/images/airrajkot.jpg"
+  "logo": "akashvani-rajkot.webp"
 }
 ```
 
@@ -85,7 +103,10 @@ Stream addresses can be found on [akashvani.gov.in](https://akashvani.gov.in/rad
 ## Download / build
 
 The app is built by GitHub Actions ([`.github/workflows/android.yml`](.github/workflows/android.yml)) on every push to `main`, or manually from the **Actions** tab (**Android Build** → **Run workflow**).
-Download the `Radio-debug` artifact from the workflow run, unzip it and install `composeApp-debug.apk` on the phone.
+Only a release build is made: minified, without logging, and not debuggable. It is signed with the Radio release key, which is stored only as GitHub Actions secrets (`RADIO_KEYSTORE_BASE64`, `RADIO_KEYSTORE_PASSWORD`, `RADIO_KEY_ALIAS`), so every new build installs as an update and keeps your favourites.
+Download the `Radio-release` artifact from the workflow run, unzip it and install `composeApp-release.apk` on the phone.
+
+The first release build can't update an earlier debug build (they are signed with different keys): uninstall the old app once, then install the release APK.
 
 ## Android Auto
 

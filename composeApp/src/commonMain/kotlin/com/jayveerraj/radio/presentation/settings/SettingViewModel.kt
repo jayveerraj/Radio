@@ -7,6 +7,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.jayveerraj.radio.app.utils.AppPreferences
@@ -38,6 +41,9 @@ class SettingViewModel(
     var scanState by mutableStateOf<ScanState>(ScanState.Idle)
         private set
 
+    val autoUpdate: StateFlow<Boolean> = stationRepository.autoUpdate
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
+
     init {
         viewModelScope.launch {
             theme = appPreferences.getTheme()
@@ -55,6 +61,10 @@ class SettingViewModel(
 
     fun dismissScanResult() {
         if (scanState != ScanState.Scanning) scanState = ScanState.Idle
+    }
+
+    fun onAutoUpdateChange(enabled: Boolean) {
+        viewModelScope.launch { stationRepository.setAutoUpdate(enabled) }
     }
 
     fun themeDialogToggle() {

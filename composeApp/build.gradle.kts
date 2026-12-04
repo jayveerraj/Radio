@@ -39,7 +39,6 @@ kotlin {
             implementation(libs.koin.compose)
             implementation(libs.koin.compose.viewmodel)
             implementation(libs.bundles.ktor)
-            implementation(libs.bundles.coil)
             api(libs.datastore.preferences)
             api(libs.datastore)
             api(libs.koin.core)
@@ -64,7 +63,8 @@ android {
         applicationId = "com.jayveerraj.radio"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 1
+        // Each CI build gets a higher number, so a new APK installs as an update over the old one.
+        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
         versionName = "1.0"
     }
     packaging {
@@ -72,9 +72,24 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+    signingConfigs {
+        // The release key only exists as a GitHub Actions secret, never in the repository.
+        System.getenv("RADIO_KEYSTORE_FILE")?.let { keystore ->
+            create("release") {
+                storeFile = file(keystore)
+                storeType = "pkcs12"
+                storePassword = System.getenv("RADIO_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("RADIO_KEY_ALIAS")
+                keyPassword = System.getenv("RADIO_KEYSTORE_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         getByName("release") {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.findByName("release")
         }
     }
     compileOptions {
