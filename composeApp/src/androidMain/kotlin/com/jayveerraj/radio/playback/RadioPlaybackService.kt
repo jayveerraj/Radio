@@ -65,7 +65,7 @@ class RadioPlaybackService : MediaLibraryService() {
             .scheme(ContentResolver.SCHEME_ANDROID_RESOURCE)
             .authority(packageName)
             .appendPath("drawable")
-            .appendPath("app_icon")
+            .appendPath("ic_launcher_foreground")
             .build()
     }
 
