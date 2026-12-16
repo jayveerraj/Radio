@@ -1,0 +1,49 @@
+A simple internet radio app for Android, made for elderly listeners in Gujarat. It plays a short list of Gujarati and Hindi stations, with no clutter.
+Based on RadioWave by OneDroid (GPL-3.0).
+
+<b>Features</b>
+<ul>
+<li>Gujarati and Hindi stations in a grid, up to 50</li>
+<li>Normal font sizes (follows the phone's font size setting), big Play/Pause and volume buttons</li>
+<li>Favourites shown at the top</li>
+<li>Search within the station list</li>
+<li>Keeps playing in the background, with notification and lock screen controls</li>
+<li>Shows the song name under the station name when the station sends one</li>
+<li>Android Auto support: pick stations in the car, or use next/previous to switch station</li>
+<li>Settings → Scan stations: downloads the latest station list and shows which stations are on air right now</li>
+<li>Settings → Update station list automatically (on by default; checks at most once a day)</li>
+<li>Light, dark or same-as-phone theme</li>
+</ul>
+
+<b>Privacy</b>
+No ads, no analytics, no tracking and no logging. The app only connects to:
+<ul>
+<li>the station you play (and every station, only when you tap Scan stations);</li>
+<li>GitHub (raw.githubusercontent.com), at most once a day, to get the latest station list. Turn off <b>Update station list automatically</b> to stop this.</li>
+</ul>
+Other details:
+<ul>
+<li>Logos are built into the app; no image is ever downloaded.</li>
+<li>Only encrypted (https) connections are allowed.</li>
+<li>Servers see a generic Radio/1.0 user agent instead of your phone model.</li>
+<li>Android backup and device-to-device transfer are turned off.</li>
+<li>Other apps can't see or control what's playing. Only the system, Android Auto and apps you've given notification access (for example a smartwatch app) can.</li>
+<li>Permissions: internet, network state, wake lock (keeps the stream going with the screen off), and the media playback foreground service.</li>
+</ul>
+
+<b>Changing stations</b>
+The list is in composeApp/src/commonMain/composeResources/files/stations.json.
+<ul>
+<li>When you edit this file on the main branch, installed apps pick up the change within a day, or right away with Settings → Scan stations. No reinstall is needed. (GitHub may take up to 5 minutes to serve the new file.)</li>
+<li>The same file is also built into the APK, so the app works the first time even if GitHub is unreachable.</li>
+<li>Only stations whose language contains Hindi or Gujarati and whose streamUrl starts with https:// are shown, at most 50.</li>
+<li>logo is optional: the file name of a .webp image in files/logos/. Logos are built into the app, so a logo for a new station only appears after the next app build; until then a radio icon is shown.</li>
+<li>The CI build fails if any entry in the file is invalid or its logo file is missing.</li>
+</ul>
+Each station looks like this:
+``json { "id": "akashvani-rajkot", "name": "Akashvani Rajkot", "city": "Rajkot", "language": "Gujarati, Hindi", "streamUrl": "https://radio.wavespb.com/live/a70ba921067c93ce/a70ba921067c93ce.m3u8", "logo": "akashvani-rajkot.webp" } ``
+Stream addresses can be found on akashvani.gov.in.
+
+<b>Android Auto</b>
+Android Auto only shows apps installed from the Play Store unless unknown sources are allowed. For a sideloaded APK:
+1. Open the Android Auto settings on the phone. 2. Tap <b>Version</b> about 10 times to enable developer mode. 3. In the three-dot menu, open <b>Developer settings</b> and turn on <b>Unknown sources</b>. 4. Reconnect to the car. <b>Radio</b> appears in the media apps.
