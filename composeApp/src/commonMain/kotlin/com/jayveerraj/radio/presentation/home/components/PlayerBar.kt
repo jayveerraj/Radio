@@ -10,8 +10,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.FilledIconButton
+import androidx.compose.foundation.shape.ZeroCornerSize
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -26,16 +25,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.jayveerraj.radio.app.player.PlayerState
 import com.jayveerraj.radio.resources.Res
-import com.jayveerraj.radio.resources.ic_pause
-import com.jayveerraj.radio.resources.ic_play
 import com.jayveerraj.radio.resources.ic_volume_down
 import com.jayveerraj.radio.resources.ic_volume_up
-import com.jayveerraj.radio.resources.pause
-import com.jayveerraj.radio.resources.play
-import com.jayveerraj.radio.resources.status_connecting
-import com.jayveerraj.radio.resources.status_error
-import com.jayveerraj.radio.resources.status_paused
-import com.jayveerraj.radio.resources.status_playing
 import com.jayveerraj.radio.resources.volume_down
 import com.jayveerraj.radio.resources.volume_up
 import org.jetbrains.compose.resources.DrawableResource
@@ -49,7 +40,11 @@ fun PlayerBar(
     onVolumeDownClick: () -> Unit,
     onVolumeUpClick: () -> Unit,
 ) {
-    Surface(tonalElevation = 6.dp, shadowElevation = 12.dp) {
+    Surface(
+        shape = MaterialTheme.shapes.large.copy(bottomStart = ZeroCornerSize, bottomEnd = ZeroCornerSize),
+        tonalElevation = 6.dp,
+        shadowElevation = 12.dp,
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -59,7 +54,7 @@ fun PlayerBar(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 StationLogo(
                     logo = state.logo,
-                    modifier = Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)),
+                    modifier = Modifier.size(48.dp).clip(MaterialTheme.shapes.small),
                 )
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
@@ -81,14 +76,7 @@ fun PlayerBar(
                         )
                     }
                     Text(
-                        text = stringResource(
-                            when {
-                                state.hasError -> Res.string.status_error
-                                state.isConnecting -> Res.string.status_connecting
-                                state.isPlaying -> Res.string.status_playing
-                                else -> Res.string.status_paused
-                            }
-                        ),
+                        text = playerStatusText(state),
                         style = MaterialTheme.typography.bodyMedium,
                         color = if (state.hasError) {
                             MaterialTheme.colorScheme.error
@@ -97,6 +85,10 @@ fun PlayerBar(
                         },
                     )
                 }
+                EqualizerBars(
+                    isPlaying = state.isPlaying,
+                    modifier = Modifier.padding(start = 12.dp).size(width = 20.dp, height = 18.dp),
+                )
             }
             Spacer(Modifier.height(8.dp))
             Row(
@@ -105,14 +97,7 @@ fun PlayerBar(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 VolumeButton(Res.drawable.ic_volume_down, stringResource(Res.string.volume_down), onVolumeDownClick)
-                val showPause = !state.hasError && (state.isPlaying || state.isConnecting)
-                FilledIconButton(onClick = onPlayPauseClick, modifier = Modifier.size(64.dp)) {
-                    Icon(
-                        painter = painterResource(if (showPause) Res.drawable.ic_pause else Res.drawable.ic_play),
-                        contentDescription = stringResource(if (showPause) Res.string.pause else Res.string.play),
-                        modifier = Modifier.size(36.dp),
-                    )
-                }
+                PlayPauseButton(showPause = state.showsPause, onClick = onPlayPauseClick)
                 VolumeButton(Res.drawable.ic_volume_up, stringResource(Res.string.volume_up), onVolumeUpClick)
             }
         }

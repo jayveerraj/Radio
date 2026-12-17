@@ -34,6 +34,9 @@
     <string name="stations">Stations</string>
     <string name="all_stations">All stations</string>
     <string name="no_stations_found">No stations found</string>
+    <string name="no_stations_search_hint">Try a different name, city or language.</string>
+    <string name="no_stations_hint">Open Settings and scan stations to check the station list.</string>
+    <string name="now_playing">Now playing</string>
     <string name="add_favourite">Add to favourites</string>
     <string name="remove_favourite">Remove from favourites</string>
 

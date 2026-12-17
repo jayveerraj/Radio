@@ -1,16 +1,19 @@
 package com.jayveerraj.radio
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.graphics.toArgb
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.jayveerraj.radio.app.App
 import com.jayveerraj.radio.playback.AndroidRadioPlayer
 import org.koin.android.ext.android.inject
+
+// Same scrims enableEdgeToEdge() uses for three-button navigation.
+private val LightNavigationScrim = Color.argb(0xe6, 0xFF, 0xFF, 0xFF)
+private val DarkNavigationScrim = Color.argb(0x80, 0x1b, 0x1b, 0x1b)
 
 class MainActivity : ComponentActivity() {
     private val radioPlayer: AndroidRadioPlayer by inject()
@@ -18,13 +21,17 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContent {
-            enableEdgeToEdge(
-                SystemBarStyle.dark(MaterialTheme.colorScheme.onSurface.toArgb()),
-                SystemBarStyle.dark(MaterialTheme.colorScheme.onSurface.toArgb()),
-            )
-            App()
+            App(onDarkThemeChange = ::applySystemBarStyle)
         }
+    }
+
+    private fun applySystemBarStyle(darkTheme: Boolean) {
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme },
+            navigationBarStyle = SystemBarStyle.auto(LightNavigationScrim, DarkNavigationScrim) { darkTheme },
+        )
     }
 
     override fun onStart() {

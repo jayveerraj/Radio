@@ -6,31 +6,21 @@ import androidx.compose.runtime.Composable
 import com.jayveerraj.radio.app.utils.Theme
 
 @Composable
+fun isAppInDarkTheme(appTheme: String?): Boolean = when (appTheme) {
+    Theme.LIGHT_MODE.name -> false
+    Theme.DARK_MODE.name -> true
+    else -> isSystemInDarkTheme()
+}
+
+@Composable
 fun AppTheme(
     appTheme: String?,
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    darkTheme: Boolean = isAppInDarkTheme(appTheme),
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when (appTheme) {
-        Theme.LIGHT_MODE.name -> {
-            LightColorScheme
-        }
-
-        Theme.DARK_MODE.name -> {
-            DarkColorScheme
-        }
-
-        else -> {
-            if (darkTheme) {
-                DarkColorScheme
-            } else {
-                LightColorScheme
-            }
-        }
-    }
-
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme,
+        shapes = AppShapes,
         typography = AppTypography(),
         content = content,
     )
