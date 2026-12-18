@@ -43,8 +43,6 @@
     <!--Player-->
     <string name="play">Play</string>
     <string name="pause">Pause</string>
-    <string name="volume_up">Volume up</string>
-    <string name="volume_down">Volume down</string>
     <string name="status_playing">Playing</string>
     <string name="status_connecting">Connecting…</string>
     <string name="status_paused">Paused</string>

@@ -71,10 +71,6 @@ class HomeViewModel(
 
     fun togglePlayPause() = radioPlayer.togglePlayPause()
 
-    fun volumeUp() = radioPlayer.volumeUp()
-
-    fun volumeDown() = radioPlayer.volumeDown()
-
     fun toggleFavorite(stationId: String) {
         viewModelScope.launch { stationRepository.toggleFavorite(stationId) }
     }

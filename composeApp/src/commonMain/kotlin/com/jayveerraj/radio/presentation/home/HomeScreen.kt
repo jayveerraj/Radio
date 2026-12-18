@@ -1,11 +1,6 @@
 package com.jayveerraj.radio.presentation.home
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -48,7 +43,6 @@ import com.jayveerraj.radio.domain.Station
 import com.jayveerraj.radio.presentation.home.components.EmptyStationsState
 import com.jayveerraj.radio.presentation.home.components.HomeTopAppBar
 import com.jayveerraj.radio.presentation.home.components.NowPlayingCard
-import com.jayveerraj.radio.presentation.home.components.PlayerBar
 import com.jayveerraj.radio.presentation.home.components.StationCard
 import com.jayveerraj.radio.presentation.home.components.StationGridMinCellSize
 import com.jayveerraj.radio.presentation.home.components.StationGridSkeleton
@@ -82,20 +76,6 @@ fun HomeScreen(
                 onCloseSearch = viewModel::closeSearch,
                 onSettingsClick = { rootNavController.navigate(Route.Settings) },
             )
-        },
-        bottomBar = {
-            AnimatedVisibility(
-                visible = playerState.stationId != null,
-                enter = slideInVertically { it } + fadeIn(),
-                exit = slideOutVertically { it } + fadeOut(),
-            ) {
-                PlayerBar(
-                    state = playerState,
-                    onPlayPauseClick = viewModel::togglePlayPause,
-                    onVolumeDownClick = viewModel::volumeDown,
-                    onVolumeUpClick = viewModel::volumeUp,
-                )
-            }
         },
     ) { padding ->
         val layoutDirection = LocalLayoutDirection.current
